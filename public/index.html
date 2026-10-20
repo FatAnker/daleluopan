@@ -3479,9 +3479,43 @@
             outline: none; border-color: var(--accent-blue); box-shadow: var(--focus-ring);
         }
 
-        /* ===== 统一弹窗规范（详情 / 登录 / 管理弹层） ===== */
-        .af-modal, .etf-modal, .idx-modal-panel { border-radius: var(--radius-lg); box-shadow: var(--shadow-2); }
-        .af-modal-header, .etf-modal-header { border-bottom: 1px solid var(--border-subtle); }
+        /* ===== ETF 投资指南（独立排版文档，由 iframe 承载保持原版式） ===== */
+        .guide-intro {
+            display: flex; align-items: flex-start; justify-content: space-between;
+            gap: 16px; flex-wrap: wrap; margin-bottom: 14px;
+        }
+        .guide-intro-text { font-size: 13px; line-height: 1.75; color: var(--text-secondary); max-width: 780px; }
+        .guide-open-link {
+            font-size: 12px; color: var(--accent-blue); text-decoration: none; white-space: nowrap;
+            padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-subtle);
+            transition: background .2s;
+        }
+        .guide-open-link:hover { background: var(--overlay-03); }
+        .guide-frame-wrap { position: relative; }
+        .guide-frame {
+            display: block; width: 100%; border: none; border-radius: var(--radius-lg);
+            background: var(--bg-card); box-shadow: var(--shadow-1);
+            /* dvh 优先（规避移动端地址栏抖动），不支持时回退 vh；JS 会再按视口精算覆写 */
+            height: calc(100dvh - 220px); min-height: 420px;
+        }
+        @supports not (height: 100dvh) { .guide-frame { height: calc(100vh - 220px); } }
+        .guide-frame-loading, .guide-frame-error {
+            position: absolute; inset: 0; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 10px; text-align: center;
+            padding: 24px; background: var(--bg-card); border-radius: var(--radius-lg);
+        }
+        .guide-frame-loading-text, .guide-frame-error-desc { font-size: 13px; color: var(--text-secondary); }
+        .guide-frame-error-title { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+        .guide-frame-error-actions { display: flex; gap: 10px; margin-top: 4px; flex-wrap: wrap; justify-content: center; }
+        .guide-frame-btn {
+            font-size: 13px; padding: 7px 14px; border-radius: 8px; cursor: pointer; text-decoration: none;
+            border: 1px solid var(--accent-blue); background: var(--accent-blue); color: #fff;
+        }
+        .guide-frame-btn.ghost { background: transparent; color: var(--accent-blue); }
+        @media (max-width: 768px) {
+            .guide-intro { gap: 10px; margin-bottom: 10px; }
+            .guide-frame { border-radius: var(--radius-md); min-height: 360px; }
+        }
     </style>
 </head>
 <body class="guest">
@@ -3692,6 +3726,32 @@
                     震荡市场吃波动，每完整闭环单轮净利 = <strong>(1 + 步长)² − 1 − 双边手续费</strong>。
                 </p>
                 <div class="eg-list" id="etfGridStrategyList"></div>
+            </div>
+        </div>
+
+        <!-- TAB: ETF 投资指南 -->
+        <div class="tab-content" id="tab-etf-guide">
+            <div class="guide-intro">
+                <div class="guide-intro-text">
+                    7 篇 22 章 · 两套完整体系（播种型 · 狩猎型）· 含可直接照做的执行手册与投资宪法。
+                    指南为独立排版文档，保留原版式与目录导航，建议在宽屏阅读。
+                </div>
+                <a class="guide-open-link" href="/etf-guide.html" target="_blank" rel="noopener">在新窗口打开 ↗</a>
+            </div>
+            <div class="guide-frame-wrap" id="guideFrameWrap">
+                <div class="guide-frame-loading" id="guideFrameLoading">
+                    <div class="loading-spinner"></div>
+                    <div class="guide-frame-loading-text">正在加载指南文档…</div>
+                </div>
+                <iframe id="guideFrame" class="guide-frame" title="ETF 投资指南"></iframe>
+                <div class="guide-frame-error" id="guideFrameError" style="display:none">
+                    <div class="guide-frame-error-title">📄 指南文档加载失败</div>
+                    <div class="guide-frame-error-desc">可能是网络波动或文档未部署，可重试或在新窗口打开。</div>
+                    <div class="guide-frame-error-actions">
+                        <button class="guide-frame-btn" onclick="loadEtfGuide(true)">重试</button>
+                        <a class="guide-frame-btn ghost" href="/etf-guide.html" target="_blank" rel="noopener">在新窗口打开</a>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -6717,6 +6777,7 @@
         { tab: 'dashboard', label: '指数行情', short: '指数', icon: '📈' },
         { tab: 'funds', label: '严选基金', short: '基金', icon: '💰' },
         { tab: 'etf', label: '严选ETF', short: '严选ETF', icon: '📦' },
+        { tab: 'etf-guide', label: 'ETF 投资指南', short: 'ETF指南', icon: '📚' },
         { tab: 'stocks', label: '严选股票', short: '严选股票', icon: '💹' },
         { tab: 'valuation', label: '估值温度', short: '估值', icon: '🌡️' },
         { tab: 'about', label: '公众号', short: '公众号', icon: '📖', group: 'more' },
@@ -6785,13 +6846,94 @@
                 loadETFData();
                 loadEtfGridData();
             }
+            if (tab.dataset.tab === 'etf-guide') {
+                // 指南文档首次激活才加载，之后切回不再重载（保留阅读位置）
+                loadEtfGuide();
+            }
         });
     });
+
+    // ================================================================
+    // ETF 投资指南 —— 独立排版文档，由 iframe 承载以保持原版式
+    // （文档自带 fixed 侧边目录与进度条，在 iframe 内相对 iframe 视口定位）
+    // ================================================================
+    const GUIDE_URL = '/etf-guide.html';
+    const GUIDE_LOAD_TIMEOUT_MS = 15000;
+    let guideLoaded = false;
+    let guideLoadTimer = null;
+
+    /**
+     * 按视口精算文档区高度：从容器顶部一直铺到视口底部，
+     * 使整块文档区落在首屏可视范围内（阅读时只需滚动文档内部）。
+     * 移动端额外为固定底部导航预留空间。
+     * 注：页面底部的免责声明与 footer 是站点公共元素，不在扣除范围内——
+     * 它们导致的父页面滚动与其余标签页一致，不影响文档的完整可见性。
+     */
+    function resizeGuideFrame() {
+        const wrap = document.getElementById('guideFrameWrap');
+        const frame = document.getElementById('guideFrame');
+        if (!wrap || !frame) return;
+        const isMobile = window.innerWidth <= 768;
+        const top = Math.max(0, wrap.getBoundingClientRect().top);
+        const bottomGap = isMobile ? 88 : 28; // 移动端底部固定导航约 64px
+        const minH = isMobile ? 360 : 420;
+        frame.style.height = Math.max(minH, Math.round(window.innerHeight - top - bottomGap)) + 'px';
+    }
+
+    function showGuideError() {
+        clearTimeout(guideLoadTimer);
+        const loading = document.getElementById('guideFrameLoading');
+        const errorBox = document.getElementById('guideFrameError');
+        if (loading) loading.style.display = 'none';
+        if (errorBox) errorBox.style.display = 'flex';
+    }
+
+    function loadEtfGuide(force = false) {
+        const frame = document.getElementById('guideFrame');
+        const loading = document.getElementById('guideFrameLoading');
+        const errorBox = document.getElementById('guideFrameError');
+        if (!frame) return;
+
+        resizeGuideFrame();
+        if (guideLoaded && !force) return;
+
+        frame.onload = () => {
+            // iframe 加载失败（404 / 中断）时浏览器仍会触发 load，
+            // 因此同源下必须校验文档内容是否真的是指南，而不是空白页。
+            let ok = true;
+            try {
+                const doc = frame.contentDocument;
+                ok = !!(doc && doc.getElementById('nav') && doc.querySelector('section[id]'));
+            } catch (e) {
+                ok = true; // 跨域无法探测内容时按成功处理
+            }
+            if (!ok) { showGuideError(); return; }
+
+            clearTimeout(guideLoadTimer);
+            guideLoaded = true;
+            if (loading) loading.style.display = 'none';
+            if (errorBox) errorBox.style.display = 'none';
+            resizeGuideFrame();
+        };
+
+        frame.onerror = showGuideError;
+        // 兜底超时：网络异常时 onload 可能永不触发
+        clearTimeout(guideLoadTimer);
+        guideLoadTimer = setTimeout(() => { if (!guideLoaded) showGuideError(); }, GUIDE_LOAD_TIMEOUT_MS);
+
+        if (loading) loading.style.display = 'flex';
+        if (errorBox) errorBox.style.display = 'none';
+        // 重新赋值 src 才会触发重载（force 重试场景）
+        frame.src = GUIDE_URL + (force ? '?retry=' + Date.now() : '');
+    }
 
     let resizeTimeout;
     window.addEventListener('resize', () => {
         clearTimeout(resizeTimeout);
         resizeTimeout = setTimeout(() => {
+            // 文档区高度随视口重算（移动端地址栏伸缩会改变 innerHeight）
+            if (document.getElementById('tab-etf-guide').classList.contains('active')) resizeGuideFrame();
+
             const cardsData = getCurrentDashboardCards();
             const featuredIndex = cardsData.find(isShanghaiIndex);
 

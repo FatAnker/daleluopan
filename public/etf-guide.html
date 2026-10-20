@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETF 投资指南 · 从认知到执行</title>
+<style>
+:root{
+  --bg:#0c0a0d;
+  --bg-soft:#141117;
+  --card:#1a161c;
+  --card-2:#201b23;
+  --line:#2e2733;
+  --ink:#efe9e6;
+  --ink-2:#c4b8b4;
+  --ink-3:#8d8189;
+  --o1:#ff6a3d;
+  --o2:#ff9f1c;
+  --o3:#ffd166;
+  --r1:#e5484d;
+  --g1:#3ddc97;
+  --b1:#5aa9ff;
+  --p1:#b98cff;
+  --grad:linear-gradient(120deg,#ff6a3d 0%,#ff9f1c 55%,#ffd166 100%);
+  --grad-soft:linear-gradient(120deg,rgba(255,106,61,.16),rgba(255,209,102,.10));
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --serif:"Songti SC","Source Han Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.85;letter-spacing:.2px;
+  -webkit-font-smoothing:antialiased;
+}
+/* ---------- 顶部进度条 ---------- */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:100;transition:width .1s linear}
+
+/* ---------- 侧边目录 ---------- */
+#nav{
+  position:fixed;top:0;left:0;width:290px;height:100vh;overflow-y:auto;
+  background:linear-gradient(180deg,#120f14,#0c0a0d);
+  border-right:1px solid var(--line);padding:26px 0 60px;z-index:50;
+}
+#nav::-webkit-scrollbar{width:5px}
+#nav::-webkit-scrollbar-thumb{background:#332b38;border-radius:3px}
+.brand{padding:0 24px 18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.brand h1{font-size:17px;letter-spacing:1px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.brand p{font-size:11px;color:var(--ink-3);margin-top:5px;letter-spacing:.5px}
+.nav-part{padding:14px 24px 6px;font-size:10.5px;color:var(--o2);letter-spacing:2px;font-weight:700;opacity:.85}
+.nav-part::before{content:"";display:inline-block;width:14px;height:1px;background:var(--o2);vertical-align:middle;margin-right:8px;opacity:.6}
+#nav a{
+  display:block;padding:6px 24px;color:var(--ink-3);text-decoration:none;font-size:13px;
+  border-left:2px solid transparent;transition:.18s;line-height:1.5;
+}
+#nav a:hover{color:var(--ink-2);background:rgba(255,255,255,.03)}
+#nav a.on{color:var(--o3);border-left-color:var(--o1);background:rgba(255,106,61,.08);font-weight:600}
+#nav a i{font-style:normal;color:#5c5160;margin-right:7px;font-size:11px;font-variant-numeric:tabular-nums}
+#nav a.on i{color:var(--o1)}
+
+/* ---------- 主体 ---------- */
+main{margin-left:290px;max-width:900px;padding:0 56px 120px}
+@media(max-width:1080px){
+  #nav{transform:translateX(-100%);transition:.25s}
+  #nav.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.8)}
+  main{margin-left:0;padding:0 22px 90px}
+  #menu{display:flex!important}
+}
+#menu{
+  display:none;position:fixed;top:14px;right:14px;z-index:60;width:42px;height:42px;
+  border-radius:12px;background:rgba(26,22,28,.92);border:1px solid var(--line);
+  color:var(--o2);align-items:center;justify-content:center;font-size:19px;cursor:pointer;
+  backdrop-filter:blur(8px);
+}
+
+/* ---------- 封面 ---------- */
+.cover{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:90px 0 60px;position:relative;
+}
+.cover::before{
+  content:"";position:absolute;top:-120px;right:-160px;width:540px;height:540px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,106,61,.20),transparent 62%);pointer-events:none;
+}
+.cv-tag{
+  display:inline-block;align-self:flex-start;font-size:11px;letter-spacing:4px;color:var(--o2);
+  border:1px solid rgba(255,159,28,.35);border-radius:99px;padding:5px 14px;margin-bottom:30px;
+}
+.cover h1{
+  font-size:60px;line-height:1.12;font-weight:800;letter-spacing:-1px;margin-bottom:20px;
+}
+.cover h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover .sub{font-size:19px;color:var(--ink-2);line-height:1.7;max-width:640px;margin-bottom:38px}
+.cover .sub b{color:var(--o3);font-weight:600}
+.cv-meta{display:flex;gap:36px;flex-wrap:wrap;padding-top:30px;border-top:1px solid var(--line)}
+.cv-meta div span{display:block;font-size:10.5px;color:var(--ink-3);letter-spacing:1.5px;margin-bottom:4px}
+.cv-meta div strong{font-size:14px;font-weight:600;color:var(--ink)}
+.cv-src{margin-top:44px;font-size:12px;color:var(--ink-3);line-height:2}
+.cv-src b{color:var(--ink-2);font-weight:600}
+.cv-src a{color:var(--ink-3);text-decoration:none;border-bottom:1px dotted #4a404f}
+.cv-src a:hover{color:var(--o2)}
+
+/* ---------- 篇章页 ---------- */
+.part{
+  margin:96px 0 34px;padding:38px 0 26px;border-top:1px solid var(--line);position:relative;
+}
+.part .pn{
+  font-size:11px;letter-spacing:5px;color:var(--o2);margin-bottom:12px;font-weight:700;
+}
+.part h2{font-size:34px;font-weight:800;letter-spacing:-.5px;margin-bottom:12px}
+.part p{color:var(--ink-3);font-size:14.5px;max-width:660px;line-height:1.8}
+
+/* ---------- 章节 ---------- */
+.ch{margin:52px 0 0;scroll-margin-top:30px}
+.ch h3{
+  font-size:25px;font-weight:750;margin-bottom:6px;display:flex;align-items:baseline;gap:14px;letter-spacing:-.3px;
+}
+.ch h3 .no{
+  font-size:13px;font-variant-numeric:tabular-nums;color:var(--o1);border:1px solid rgba(255,106,61,.4);
+  border-radius:8px;padding:3px 9px;flex:none;font-weight:700;background:rgba(255,106,61,.07);
+}
+.ch .lead{color:var(--ink-3);font-size:14px;margin:8px 0 22px;padding-left:2px}
+h4{font-size:17px;font-weight:700;margin:30px 0 12px;color:var(--o3);display:flex;align-items:center;gap:9px}
+h4::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--o2);flex:none}
+p{margin-bottom:15px;color:var(--ink-2)}
+p strong,li strong{color:var(--ink);font-weight:650}
+.hl{color:var(--o3);font-weight:650}
+.oq{
+  border-left:2px solid var(--o1);background:var(--grad-soft);padding:16px 20px;margin:20px 0;
+  border-radius:0 10px 10px 0;font-size:15px;color:var(--ink);
+}
+.oq .who{display:block;font-size:11.5px;color:var(--o2);letter-spacing:1px;margin-bottom:7px;font-weight:700}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:9px;color:var(--ink-2)}
+li::marker{color:var(--o2)}
+ul.clean{list-style:none;padding-left:0}
+ul.clean li{padding-left:22px;position:relative}
+ul.clean li::before{content:"▸";position:absolute;left:4px;color:var(--o2)}
+
+/* ---------- 卡片 ---------- */
+.grid{display:grid;gap:14px;margin:20px 0}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card .t{font-size:14px;font-weight:700;color:var(--o3);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.card .t .ic{font-size:15px}
+.card p{font-size:13.5px;margin:0;color:var(--ink-2);line-height:1.75}
+.card p+p{margin-top:8px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+@media(max-width:760px){.kpi{grid-template-columns:repeat(2,1fr)}}
+.kpi div{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px;text-align:center;
+}
+.kpi b{display:block;font-size:27px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:6px;line-height:1.5}
+
+.warn{background:rgba(229,72,77,.09);border:1px solid rgba(229,72,77,.3);border-radius:14px;padding:16px 20px;margin:20px 0}
+.warn .t{color:var(--r1);font-weight:700;font-size:13.5px;margin-bottom:7px;letter-spacing:.5px}
+.warn p,.warn li{font-size:13.5px;color:var(--ink-2)}
+.ok{background:rgba(61,220,151,.08);border:1px solid rgba(61,220,151,.28);border-radius:14px;padding:16px 20px;margin:20px 0}
+.ok .t{color:var(--g1);font-weight:700;font-size:13.5px;margin-bottom:7px;letter-spacing:.5px}
+.ok p,.ok li{font-size:13.5px;color:var(--ink-2)}
+
+/* ---------- 表格 ---------- */
+.tw{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13.2px;min-width:600px}
+th{
+  background:var(--card-2);color:var(--o3);font-weight:700;text-align:left;padding:13px 15px;
+  font-size:12.5px;letter-spacing:.5px;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+td{padding:12px 15px;border-bottom:1px solid rgba(46,39,51,.6);color:var(--ink-2);vertical-align:top;line-height:1.7}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.022)}
+td.k{color:var(--ink);font-weight:650;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;font-weight:600;white-space:nowrap}
+.tag.a{background:rgba(255,106,61,.16);color:var(--o2)}
+.tag.b{background:rgba(90,169,255,.16);color:var(--b1)}
+.tag.g{background:rgba(61,220,151,.16);color:var(--g1)}
+.tag.r{background:rgba(229,72,77,.16);color:#ff8a8e}
+.tag.p{background:rgba(185,140,255,.16);color:var(--p1)}
+
+/* ---------- 清单 ---------- */
+.ck{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px;margin:20px 0}
+.ck li{list-style:none;padding:11px 0 11px 30px;position:relative;border-bottom:1px solid rgba(46,39,51,.55);font-size:14px}
+.ck li:last-child{border-bottom:none}
+.ck li::before{
+  content:"";position:absolute;left:2px;top:16px;width:14px;height:14px;border-radius:4px;
+  border:1.5px solid var(--o1);opacity:.75;
+}
+.ck li b{color:var(--ink)}
+
+/* ---------- 步骤流 ---------- */
+.flow{margin:22px 0;position:relative;padding-left:26px}
+.flow::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:1px;background:linear-gradient(180deg,var(--o1),rgba(255,209,102,.25),transparent)}
+.stp{position:relative;margin-bottom:22px}
+.stp::before{
+  content:attr(data-n);position:absolute;left:-26px;top:2px;width:17px;height:17px;border-radius:50%;
+  background:var(--bg);border:1.5px solid var(--o1);color:var(--o2);font-size:10px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+.stp h5{font-size:15.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.stp p{font-size:13.5px;margin:0;color:var(--ink-2)}
+
+/* ---------- 对照轴 ---------- */
+.axis{margin:24px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.axis .hd{display:grid;grid-template-columns:1fr 1fr;background:var(--card-2);border-bottom:1px solid var(--line)}
+.axis .hd div{padding:13px 18px;font-size:13px;font-weight:700;letter-spacing:.5px}
+.axis .hd div:first-child{color:var(--o2);border-right:1px solid var(--line)}
+.axis .hd div:last-child{color:var(--b1)}
+.axis .rw{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid rgba(46,39,51,.55)}
+.axis .rw:last-child{border-bottom:none}
+.axis .rw div{padding:13px 18px;font-size:13.3px;color:var(--ink-2);line-height:1.7}
+.axis .rw div:first-child{border-right:1px solid rgba(46,39,51,.55)}
+.axis .lb{font-size:11px;color:var(--ink-3);letter-spacing:1.5px;font-weight:700;background:rgba(255,255,255,.02);padding:8px 18px!important}
+.axis .lb span{color:var(--o2)}
+@media(max-width:760px){.axis .hd,.axis .rw{grid-template-columns:1fr}.axis .rw div:first-child{border-right:none;border-bottom:1px solid rgba(46,39,51,.55)}}
+
+/* ---------- 结语 ---------- */
+.end{margin:90px 0 0;padding:44px 34px;border-radius:20px;background:linear-gradient(135deg,rgba(255,106,61,.14),rgba(255,209,102,.06) 60%,transparent);border:1px solid rgba(255,159,28,.22)}
+.end h3{font-size:26px;font-weight:800;margin-bottom:14px;letter-spacing:-.3px}
+.end p{color:var(--ink-2);font-size:15px}
+.end .qm{font-family:var(--serif);font-size:19px;color:var(--o3);line-height:1.9;margin:22px 0;padding-left:18px;border-left:2px solid var(--o1)}
+footer{margin-top:60px;padding-top:26px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);line-height:2}
+footer b{color:var(--ink-2)}
+
+::selection{background:rgba(255,106,61,.35);color:#fff}
+@media print{
+  #nav,#menu,#bar{display:none}
+  main{margin:0;max-width:none;padding:0}
+  body{background:#fff;color:#111}
+  .cover{min-height:auto}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="menu">☰</div>
+
+<nav id="nav">
+  <div class="brand">
+    <h1>ETF 投资指南</h1>
+    <p>从认知到执行 · 两套体系的完整手册</p>
+  </div>
+
+  <div class="nav-part">序 篇</div>
+  <a href="#c0"><i>00</i>为什么需要这本指南</a>
+
+  <div class="nav-part">第一篇 · 认知地基</div>
+  <a href="#c1"><i>01</i>为什么是 ETF</a>
+  <a href="#c2"><i>02</i>重新定义"风险"</a>
+  <a href="#c3"><i>03</i>收益预期的世界坐标</a>
+  <a href="#c4"><i>04</i>最大的风险是你自己</a>
+
+  <div class="nav-part">第二篇 · 播种型体系</div>
+  <a href="#c5"><i>05</i>世界观：相对底部</a>
+  <a href="#c6"><i>06</i>资金工程：150 份</a>
+  <a href="#c7"><i>07</i>买入：熊市播种</a>
+  <a href="#c8"><i>08</i>持有与卖出</a>
+  <a href="#c9"><i>09</i>半路上车怎么办</a>
+
+  <div class="nav-part">第三篇 · 狩猎型体系</div>
+  <a href="#c10"><i>10</i>选什么：高景气</a>
+  <a href="#c11"><i>11</i>何时买：波谷与谩骂</a>
+  <a href="#c12"><i>12</i>买多少：10% 起步</a>
+  <a href="#c13"><i>13</i>何时卖：加速与高潮</a>
+  <a href="#c14"><i>14</i>千人一人的真相</a>
+
+  <div class="nav-part">第四篇 · 对照与融合</div>
+  <a href="#c15"><i>15</i>正面对照表</a>
+  <a href="#c16"><i>16</i>你该选哪一套</a>
+  <a href="#c17"><i>17</i>核心 + 卫星融合</a>
+
+  <div class="nav-part">第五篇 · 执行手册</div>
+  <a href="#c18"><i>18</i>资金规划与仓位表</a>
+  <a href="#c19"><i>19</i>操作纪律清单</a>
+  <a href="#c20"><i>20</i>反面清单</a>
+
+  <div class="nav-part">第六篇 · 心法</div>
+  <a href="#c21"><i>21</i>长期主义 vs 立竿见影</a>
+  <a href="#c22"><i>22</i>你的投资宪法</a>
+
+  <div class="nav-part">附录</div>
+  <a href="#ap"><i>A1</i>资料来源与观点索引</a>
+</nav>
+
+<main>
+
+<!-- ============ 封面 ============ -->
+<section class="cover">
+  <div class="cv-tag">EBOOK · 2026 版</div>
+  <h1>ETF 投资指南<br><em>从认知到执行</em></h1>
+  <div class="sub">
+    市面上讲 ETF 的内容，大多只讲"买什么"。<br>
+    这本书讲另外三件更关键的事：<b>买多少、什么时候买、以及——你凭什么能拿住。</b><br>
+    两套完整体系，一套播种，一套狩猎，外加一份可以直接照做的执行手册。
+  </div>
+  <div class="cv-meta">
+    <div><span>篇 章</span><strong>7 篇 · 22 章</strong></div>
+    <div><span>体 系</span><strong>播种型 + 狩猎型</strong></div>
+    <div><span>适用对象</span><strong>普通个人投资者</strong></div>
+    <div><span>核心结论</span><strong>长期不盈利概率极低</strong></div>
+  </div>
+  <div class="cv-src">
+    <b>内容来源（三篇文章的深度整合）</b><br>
+    ① E大《写给新朋友：ETF 计划的投资世界观》— 有知有行 materials/813<br>
+    ② E大《详解 ETF 计划 Q&amp;A》（2010/2015/2017 三次答疑汇总）— 有知有行 materials/814<br>
+    ③ 简放《ETF 怎么买？买什么？请收藏》（2026.10.17）— 微信公众号
+  </div>
+</section>
+
+<!-- ============ 序 ============ -->
+<section class="ch" id="c0">
+  <h3><span class="no">00</span>为什么需要这本指南</h3>
+  <div class="lead">把三篇文章放在一起读，会发现一件有意思的事：它们其实不是同一套方法。</div>
+
+  <p>大多数人学 ETF，学到的是一堆零散的结论：「指数基金好」「要长期持有」「定投可以摊薄成本」。这些结论都对，但它们之间<span class="hl">没有连接成一个可执行的系统</span>，于是到了真金白银的时候，就会退化成追涨杀跌。</p>
+
+  <p>本次整合的三篇文章，恰好覆盖了 ETF 投资的两个不同层面：</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="t"><span class="ic">🌱</span>E大 · 长赢计划（播种型）</div>
+      <p>回答的是<b>「如何把一大笔钱安全、系统地投进市场」</b>。核心是资金分层、分批建仓、控制成本、等待牛市兑现。它是资产配置层面的工程学。</p>
+    </div>
+    <div class="card">
+      <div class="t"><span class="ic">🎯</span>简放 · 景气波段法（狩猎型）</div>
+      <p>回答的是<b>「如何用一个具体的行业 ETF 打一场有始有终的仗」</b>。核心是高景气选方向、波谷买入、高潮分批卖出。它是交易层面的战术学。</p>
+    </div>
+  </div>
+
+  <div class="oq">
+    <span class="who">关键洞察</span>
+    这两套体系并不冲突，它们作用于<b>不同的资金、不同的时间尺度</b>。把它们对立起来是误读；正确做法是把播种型作为<b>核心仓</b>（决定你长期能不能赚到钱），把狩猎型作为<b>卫星仓</b>（决定你有没有正反馈坚持下去）。本书第 17 章会给出具体比例。
+  </div>
+
+  <p>全书结构按「认知 → 体系 → 对照 → 执行 → 心法」推进。如果你时间有限，请务必读完 <b>第 2、6、12、15、22 章</b>，这五章是全书的骨架。</p>
+</section>
+
+<!-- ============ 第一篇 ============ -->
+<div class="part" id="p1">
+  <div class="pn">PART ONE</div>
+  <h2>认知地基</h2>
+  <p>在讨论"怎么买"之前，必须先统一三件事：ETF 到底安全在哪、风险到底是什么、以及合理的收益预期是多少。这三件事不统一，后面所有的技术动作都会在压力下变形。</p>
+</div>
+
+<section class="ch" id="c1">
+  <h3><span class="no">01</span>为什么是 ETF：你买的是一篮子最好的公司</h3>
+  <div class="lead">ETF 的本质不是"一只基金"，而是一份打包的股权凭证。</div>
+
+  <p>先建立一个最朴素的认知：买指数，就是买构成这个指数的那批公司。</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>你买的指数</th><th>你实际拥有的公司</th><th>一句话理解</th></tr></thead>
+      <tbody>
+        <tr><td class="k">上证 50 / 沪深 300 / 中证 500</td><td>中国最好的几百家公司</td><td>买入中国经济的头部资产</td></tr>
+        <tr><td class="k">标普 500</td><td>麦当劳、苹果、沃尔玛、宝洁……</td><td>买入美国核心消费与科技</td></tr>
+        <tr><td class="k">德国 DAX</td><td>宝马、大众、阿迪达斯、拜耳……</td><td>买入欧洲制造业</td></tr>
+        <tr><td class="k">恒生指数</td><td>腾讯、汇丰、中移动、长江实业……</td><td>买入中国香港市场核心资产</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>ETF 相比个股的三重安全性</h4>
+  <ul class="clean">
+    <li><b>不会退市归零。</b>股票退市你可能什么都没有；ETF 背后的公司集体倒闭的概率接近 0。</li>
+    <li><b>即使基金清盘也不亏光。</b>清盘后扣除一定费用，钱会按净值返还给你。</li>
+    <li><b>没有个股黑天鹅。</b>单公司造假、老板跑路、业绩暴雷，这些风险在指数层面被彻底稀释。</li>
+  </ul>
+
+  <div class="oq">
+    <span class="who">E大 · 投资世界观</span>
+    "这些公司一起倒闭的可能性有多大？是不是几乎为 0。那么，当由他们构成的指数下跌的时候，你到底在怕什么？"
+  </div>
+
+  <div class="warn">
+    <div class="t">⚠ 但"安全"不等于"不会跌"</div>
+    <p>ETF 解决的是<b>永久性本金损失</b>的风险，不解决<b>账面波动</b>的问题。你依然会看到账户 -20%、-30%、甚至 -50%。第 2 章讲怎么处理这件事。</p>
+  </div>
+</section>
+
+<section class="ch" id="c2">
+  <h3><span class="no">02</span>重新定义"风险"：波动不是风险</h3>
+  <div class="lead">这是全书最重要的一章。搞不清这一点，你会在每一次下跌中做错动作。</div>
+
+  <p>金融投资真正应该追求的，不是"高收益"，也不是"低风险"，而是：</p>
+
+  <div class="oq" style="text-align:center;font-size:17px">
+    <b>一定风险水平下的最高收益</b>　或　<b>一定收益水平下的最低风险</b>
+  </div>
+
+  <h4>波动 ≠ 风险</h4>
+  <p>没有波动的是什么？银行存款、货币基金。正因为它们没有波动，你只能赚到每年不到 4%。</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="t"><span class="ic">📉</span>波动</div>
+      <p>价格短期上下起伏。<b>它是收益的来源，不是敌人。</b>E大说：绝大部分金融资产，正是从大幅波动中赚到的。</p>
+    </div>
+    <div class="card">
+      <div class="t"><span class="ic">💀</span>真正的风险</div>
+      <p><b>把所有资产买在波峰、卖在波谷。</b>如果你这么做了，神仙也救不了你。这才是永久性损失。</p>
+    </div>
+  </div>
+
+  <h4>一个真实案例：华宝油气</h4>
+  <div class="flow">
+    <div class="stp" data-n="1"><h5>买入即跌</h5><p>先买一份油气，买了之后就开始跌。</p></div>
+    <div class="stp" data-n="2"><h5>浮亏十几点时再买一份</h5><p>把成本控制在浮亏 10% 左右的位置。</p></div>
+    <div class="stp" data-n="3"><h5>几天上涨抹平浮亏</h5><p>回到首次买入的价格时，已经开始赚钱。</p></div>
+  </div>
+  <p>同样的品种，<b>同样的价格</b>，因为中途多买了一份，结果从浮亏 10% 变成盈利。<span class="hl">浮亏期间的那份"恐慌"，恰恰是超额收益的来源。</span></p>
+
+  <div class="ok">
+    <div class="t">✓ 实操含义</div>
+    <p>「买入后 99% 的可能性会跌，因为我们是在熊市建仓。」——如果你接受不了这个前提，就不要开始。要盼着跌，才能买到更便宜的东西。</p>
+  </div>
+
+  <h4>如何正确计算盈亏</h4>
+  <p>假设你把准备投入的资金分成 150 份，只买了 1 份 50ETF，然后它跌了 20%。</p>
+  <div class="grid g2">
+    <div class="card" style="border-color:rgba(229,72,77,.4)">
+      <div class="t" style="color:var(--r1)"><span class="ic">✗</span>错误算法</div>
+      <p>「我赔了 20%！」——这是在拿<b>已投入的 1 份</b>做分母，会让你恐慌性割肉。</p>
+    </div>
+    <div class="card" style="border-color:rgba(61,220,151,.4)">
+      <div class="t" style="color:var(--g1)"><span class="ic">✓</span>正确算法</div>
+      <p>看盈亏在<b>总资金 150 份</b>里占多少比例。1 份跌 20%，对整体的影响是 -0.13%。几乎可以忽略。</p>
+    </div>
+  </div>
+  <p style="margin-top:14px">换一个分母，恐慌就消失了。这不是自我安慰，这是<b>大机构的算法</b>——他们永远按总仓位算回撤，不按单笔算。</p>
+</section>
+
+<section class="ch" id="c3">
+  <h3><span class="no">03</span>收益预期的世界坐标</h3>
+  <div class="lead">先知道"正常是多少"，才不会被异常年份扭曲预期。</div>
+
+  <div class="kpi">
+    <div><b>6~12%</b><span>各国股市长期<br>名义年化（含股息）</span></div>
+    <div><b>+1~2%</b><span>叠加资产配置<br>策略后的增强</span></div>
+    <div><b>约 12 倍</b><span>E大计划 2003-2017<br>14 年总收益</span></div>
+    <div><b>0.74%</b><span>2015 股灾期间<br>计划最大回撤</span></div>
+  </div>
+
+  <h4>三层收益预期</h4>
+  <div class="tw">
+    <table>
+      <thead><tr><th>层级</th><th>预期年化</th><th>需要付出什么</th><th>可获得性</th></tr></thead>
+      <tbody>
+        <tr><td class="k">第一层 · 市场平均</td><td>6% ~ 12%</td><td>买入并持有宽基指数，什么都不做</td><td><span class="tag g">人人可得</span></td></tr>
+        <tr><td class="k">第二层 · 配置增强</td><td>+1 ~ 2 个点</td><td>做资产配置：跨市场、跨品种、低买高卖</td><td><span class="tag a">需要纪律</span></td></tr>
+        <tr><td class="k">第三层 · 超额收益</td><td>更高</td><td>付出他人没付出的努力 + 一些运气和天分</td><td><span class="tag r">不可承诺</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>为什么没人能告诉你"未来能赚多少"</h4>
+  <p>E大对这个问题的回答是明确的：<b>「未来收益率有多少，我不知道。」</b>原因有四：</p>
+  <ul class="clean">
+    <li>A 股及全球金融市场走势不确定；</li>
+    <li>资产配置是否成功不确定；</li>
+    <li>你能否在最黑暗时坚持投入，不确定；</li>
+    <li>你能否在市场最疯狂时坚定退出，不确定。</li>
+  </ul>
+
+  <div class="warn">
+    <div class="t">⚠ 关于"12 倍"的正确读法</div>
+    <p>2003—2017 年这 14 年，A 股经历了<b>三轮大牛市</b>，其中最疯狂的一轮（2005—2007）整整涨了 6 倍。<b>这个成绩建立在特定的历史窗口上，未来 14 年能否复制，极不确定。</b>任何把历史收益线性外推的承诺，都要警惕。</p>
+  </div>
+</section>
+
+<section class="ch" id="c4">
+  <h3><span class="no">04</span>最大的风险是你自己：不能坚持</h3>
+  <div class="lead">E大观察十几年后给出的结论：ETF 计划最大的风险，是不能坚持。</div>
+
+  <p>开始的时候大家都兴趣勃勃、信心满满，越到后来人越少。不能坚持有两个具体原因：</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="t"><span class="ic">⏳</span>原因一：缺乏耐心</div>
+      <p>在大熊市中<b>整整买了 3 年多</b>还在浮亏，这个耐心不是谁都有。历史上最漫长的一次买入持续了 <b>4 年多</b>，累计买入 144 份。</p>
+    </div>
+    <div class="card">
+      <div class="t"><span class="ic">💸</span>原因二：突然要用钱</div>
+      <p>在熊市底部被迫卖出，<b>把未来能赚大钱的筹码交了出去</b>。这不是市场打败了你，是现金流管理打败了你。</p>
+    </div>
+  </div>
+
+  <div class="oq">
+    <span class="who">投入第一笔钱之前，先问自己</span>
+    <b>能不能坚持慢慢买几年？</b>想赚快钱的朋友，请不要开始。<br>
+    <span style="color:var(--o3);font-weight:700;font-size:17px">戒急用忍，慢慢播种，慢慢收获。</span>
+  </div>
+
+  <div class="ok">
+    <div class="t">✓ 由此推出的第一条铁律</div>
+    <p><b>只用长期不用的钱投资。</b>第 6 章的 150 份设计，本质上就是一套保证你「永远有子弹」的现金流工程。第 18 章有可直接填写的资金规划表。</p>
+  </div>
+</section>
+
+<!-- ============ 第二篇 ============ -->
+<div class="part" id="p2">
+  <div class="pn">PART TWO</div>
+  <h2>播种型体系 · 长赢计划</h2>
+  <p>来源：E大《ETF 计划的投资世界观》+《详解 ETF 计划 Q&amp;A》。这套体系回答"如何把一大笔钱系统地投进市场"，关键词是：相对底部、分批、低成本、等牛市。</p>
+</div>
+
+<section class="ch" id="c5">
+  <h3><span class="no">05</span>世界观：把成本控制在相对底部</h3>
+  <div class="lead">一句话概括这个计划要做什么。</div>
+
+  <div class="oq" style="font-size:16.5px">
+    将整体风险控制在一个很低水平的前提下，通过投资指数，<b>在牛市中实现资产大幅增值</b>。
+  </div>
+
+  <h4>四个必须理解的设定</h4>
+  <div class="grid g2">
+    <div class="card">
+      <div class="t"><span class="ic">01</span>相对底部，不是绝对底部</div>
+      <p>成本会比最低价<b>高一些</b>。没有人是神仙，不可能每次买在最低点。追求绝对底部是妄念。</p>
+    </div>
+    <div class="card">
+      <div class="t"><span class="ic">02</span>要买得"相对便宜"</div>
+      <p>通常指数投资只要不是买得特别贵，长期就有不错收益。<b>但这个计划要求更高：必须相对便宜才买。</b></p>
+    </div>
+    <div class="card">
+      <div class="t"><span class="ic">03</span>要择时——但只在极端处择</div>
+      <p>「不要择时」在大多数情况下是对的，所以廉价筹码不要轻易卖。<b>但 A 股有时疯癫程度超乎想象，不按价值决定投资，可能套在山顶 20 年。</b></p>
+    </div>
+    <div class="card">
+      <div class="t"><span class="ic">04</span>最后一个倒下</div>
+      <p>「在熊市中，如果所有人都一定要死，<b>我们也要最后一个倒下。</b>」这是整个计划的风控哲学。</p>
+    </div>
+  </div>
+
+  <p style="margin-top:20px"><b>关于择时的补充说明：</b>这个计划不是"预测市场"，而是<b>根据价值决定投资</b>。估值低就多买，估值高就不买甚至卖。它不需要预测明天涨跌，只需要知道"现在贵不贵"。</p>
+</section>
+
+<section class="ch" id="c6">
+  <h3><span class="no">06</span>资金工程：150 份法则</h3>
+  <div class="lead">全书最实用的一章。这一章决定你在最黑暗的时候还有没有子弹。</div>
+
+  <h4>每份金额怎么定：两个公式</h4>
+  <div class="grid g2">
+    <div class="card" style="background:var(--grad-soft);border-color:rgba(255,159,28,.3)">
+      <div class="t"><span class="ic">A</span>增量资金法（按月定投）</div>
+      <p><b>每份 = 每月可持续投入金额 ÷ 2</b></p>
+      <p>例：你每月能稳定拿出 10,000 元 → 每份 = <b>5,000 元</b>。<br>
+      <span style="color:var(--ink-3);font-size:12.5px">前提：这个数字在 5~10 年内不会间断。</span></p>
+    </div>
+    <div class="card" style="background:var(--grad-soft);border-color:rgba(255,159,28,.3)">
+      <div class="t"><span class="ic">B</span>存量资金法（有一笔积蓄）</div>
+      <p><b>每份 = 可投资总金额 ÷ 150</b></p>
+      <p>例：可投资 150 万 → 每份 = <b>1 万元</b>。<br>
+      <span style="color:var(--ink-3);font-size:12.5px">把投资资产分成 150 份，每份就是一份 ETF。</span></p>
+    </div>
+  </div>
+
+  <h4>为什么必须是 150 份？</h4>
+  <p>因为历史上最漫长的一次买入，曾经买过 <b>144 份</b>——那次超级大熊市整整买了 <b>4 年多</b>。150 份的设计，就是为了让你在极端情况下依然有粮。</p>
+
+  <div class="warn">
+    <div class="t">⚠ 计划不是平均买入</div>
+    <p>熊市大底有可能<b>一个月就买 40 份</b>。如果你按"每月固定买 1 份"理解这个计划，就完全误解了。资金必须始终留着，等那个时刻。</p>
+  </div>
+
+  <h4>不投入的时候，钱放哪？</h4>
+  <p>这是最容易被误解的一点。规则是：</p>
+  <ul class="clean">
+    <li><b>每个月该投入的钱，一定要放进投资账户。</b>不需要买入时也要放进去——它们是你最坚强的后备军。</li>
+    <li>未投入的资金<b>可以买任何你想买的东西</b>，不限于货基。E大自己的闲置资金也并非全部买入货基。</li>
+    <li><b>唯一要求：计划发车的时候，你能立刻拿出钱来。</b></li>
+  </ul>
+
+  <div class="ok">
+    <div class="t">✓ 为什么这条如此重要</div>
+    <p><b>每 3 年会出现一次买入 4 份的机会，每 5 年会出现一次买入 8 份的机会。</b>绝大部分超额收益就在这些时刻产生。如果你那时候没钱了，会非常可惜。</p>
+  </div>
+</section>
+
+<section class="ch" id="c7">
+  <h3><span class="no">07</span>买入：熊市播种的节奏</h3>
+  <div class="lead">买入动作本身很简单，难的是理解"买入后必跌"是设计的一部分。</div>
+
+  <div class="flow">
+    <div class="stp" data-n="1"><h5>接收信号</h5><p>每月月末收到计划建议，<b>第二个月第一个交易日</b>执行。每次建议只适用于当天，过后不再适用。</p></div>
+    <div class="stp" data-n="2"><h5>按份数执行</h5><p>建议买几份就买几份，不讨价还价，不自行加减。</p></div>
+    <div class="stp" data-n="3"><h5>接受浮亏</h5><p>「买入后 99% 的可能性会跌，因为我们是在熊市建仓。」这是预期内的。</p></div>
+    <div class="stp" data-n="4"><h5>用总仓位算账</h5><p>永远看盈亏在总 150 份中的比例，不看单品种浮亏率。</p></div>
+  </div>
+
+  <div class="oq">
+    <span class="who">E大 · 关于熊市的心态转变</span>
+    "做了这个计划，你就会发现，自己多么喜欢熊市，多么盼望熊市更熊点。<b>就像你去商场买东西，希望折扣低点、再低点</b>，而不是用奇高的价格买入，盼着用更高的价格卖给别人。"
+  </div>
+
+  <p>以前天天盼利好、盼救市的心情不会再有，取而代之的是<b>夜夜安枕，踏实赚钱</b>。这是这套体系带来的最大心理红利。</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="t" style="color:var(--g1)"><span class="ic">🏦</span>大机构思路（推荐）</div>
+      <p>底部慢慢吸收筹码，等待未来牛市兑现利润。</p>
+    </div>
+    <div class="card">
+      <div class="t" style="color:var(--r1)"><span class="ic">🐑</span>散户思路（要避免）</div>
+      <p>牛市来了兴致勃勃冲进去，最后被人收割。</p>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="c8">
+  <h3><span class="no">08</span>持有与卖出：不要轻易交出廉价筹码</h3>
+  <div class="lead">多数人亏损的真正原因，不是买错，是卖错。</div>
+
+  <div class="warn">
+    <div class="t">⚠ 最典型的错误模式</div>
+    <p><b>有了 3、5 个点的利润就马上卖掉；有了 30、50 个点的亏损却在苦苦等待。</b><br>
+    这是绝大多数投资失败的根源——截断了利润，放任了亏损。</p>
+  </div>
+
+  <h4>三条卖出纪律</h4>
+  <ul class="clean">
+    <li><b>有利润时不要着急卖。</b>让利润奔跑，这是复利的前提。</li>
+    <li><b>操作频率上限：每月 1 次，一年绝不超过 12 次。</b>这是硬约束，用频率限制情绪化交易。</li>
+    <li><b>廉价筹码不轻易卖。</b>大多数情况下"不要择时"是对的，只在市场极端疯狂时（估值极贵）才考虑减仓。</li>
+  </ul>
+
+  <h4>关于"等待"的时间观</h4>
+  <div class="oq">
+    "不要因为一个品种一年、两年没有赚钱就心烦意乱。<b>它爆发的时候，一周就可以给你 3 年的利润。</b>"
+  </div>
+  <p>金融投资<b>不是线性的赚钱模式</b>——不是今年 10%、明年 10%、后年 10%。真实情况是：长时间横盘或阴跌，然后在极短的时间内完成大部分涨幅。<span class="hl">错过那"一周"，就等于错过三年。</span></p>
+
+  <h4>下跌时该怎么办</h4>
+  <div class="tw">
+    <table>
+      <thead><tr><th>情形</th><th>正确反应</th><th>绝对不做</th></tr></thead>
+      <tbody>
+        <tr><td class="k">买入后浮亏</td><td><span class="tag g">应该兴奋</span>赔得越多越兴奋，未来超额利润可能性越大</td><td><span class="tag r">恐慌割肉</span></td></tr>
+        <tr><td class="k">建仓中市场继续跌</td><td><span class="tag g">关注能买到多便宜</span>而非手里跌了多少</td><td><span class="tag r">暂停计划 / 怀疑体系</span></td></tr>
+        <tr><td class="k">实在说服不了自己加码</td><td><span class="tag a">至少不要卖出</span>保持不动也是胜利</td><td><span class="tag r">交出廉价筹码</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="ch" id="c9">
+  <h3><span class="no">09</span>半路上车怎么办</h3>
+  <div class="lead">发现这个计划时，它已经涨了一截——要不要补足之前的仓位？</div>
+
+  <p><b>E大 2015 年的回答是：绝对不需要。</b>原因是计划的所有买入都严格控制成本，所以才能做到绝大多数品种不出现浮亏、始终盈利。中途盲目补仓，成本过高，很难取得好收益。</p>
+
+  <div class="card" style="margin:18px 0">
+    <div class="t"><span class="ic">💡</span>举例说明</div>
+    <p>某个品种（如恒生）计划已经赚了将近 50%，你现在按现价买入，未来的收益率会差很多——<b>你的成本比别人高了 50%。</b></p>
+  </div>
+
+  <h4>什么时候可以补？</h4>
+  <ul class="clean">
+    <li>原则：<b>只在低于（或接近）计划历史成本价时补仓。</b></li>
+    <li>实操：查询品种的成本价，在<b>低于成本价，或涨幅在 5% 以内</b>的情况下考虑补足。</li>
+    <li>代价：品种多、有分红/合并/分拆，自己算成本价非常繁琐——这也是很多人放弃补仓的原因。</li>
+  </ul>
+
+  <div class="ok">
+    <div class="t">✓ 更简单的做法</div>
+    <p>不补仓，直接<b>跟着当前计划往前走</b>。仓位建议里的品种都是低位慢慢买起来的，未来计划会与仓位建议融合，所以只需要做一件事：<b>跟计划。</b>放弃"追回过去"的执念。</p>
+  </div>
+</section>
+
+<!-- ============ 第三篇 ============ -->
+<div class="part" id="p3">
+  <div class="pn">PART THREE</div>
+  <h2>狩猎型体系 · 景气波段法</h2>
+  <p>来源：简放《ETF 怎么买？买什么？请收藏》（2026.10.17）。这套体系回答"如何用一个行业 ETF 打一场有始有终的仗"，关键词是：高景气、波谷、10%、高潮卖出。</p>
+</div>
+
+<section class="ch" id="c10">
+  <h3><span class="no">10</span>选什么：只选高景气方向</h3>
+  <div class="lead">第一步不是看 K 线，而是看基本面。</div>
+
+  <div class="warn">
+    <div class="t">⚠ 前置条件：先脱离涨跌强弱的思维</div>
+    <p><b>不要做强弱对比。</b>不要因为"它最近涨得猛"就选它。纯粹从基本面角度，选择一个<b>高景气的行业 ETF</b>，然后长期跟踪它。</p>
+  </div>
+
+  <p>「高景气」指的是行业处在<span class="hl">需求扩张、业绩兑现、政策支持</span>的向上周期中。这类方向的长期上涨概率大——这是整个方法能成立的前提。</p>
+
+  <div class="grid g3">
+    <div class="card">
+      <div class="t"><span class="ic">✓</span>该选的</div>
+      <p>行业基本面正在改善<br>长期需求确定性高<br>你真的理解它的逻辑</p>
+    </div>
+    <div class="card">
+      <div class="t"><span class="ic">✗</span>不该选的</div>
+      <p>因为"最近最强"才注意到<br>只看 K 线不看基本面<br>自己说不清它为什么涨</p>
+    </div>
+    <div class="card">
+      <div class="t"><span class="ic">◎</span>选完之后</div>
+      <p>长期跟踪这一个方向<br>不被别的板块诱惑<br>逻辑变了才换</p>
+    </div>
+  </div>
+
+  <p style="margin-top:18px">注意这里与第 5 章的差异：播种型体系强调<b>分散在多个宽基/市场</b>，狩猎型体系强调<b>集中在一个方向长期跟踪</b>。这是两套体系最本质的区别之一，第 15 章会详细对照。</p>
+</section>
+
+<section class="ch" id="c11">
+  <h3><span class="no">11</span>何时买：波谷、无人问津、人人骂它</h3>
+  <div class="lead">三个信号，任意一个出现都是买点特征。</div>
+
+  <div class="grid g3">
+    <div class="card" style="background:var(--grad-soft);border-color:rgba(255,159,28,.28)">
+      <div class="t"><span class="ic">①</span>波谷区</div>
+      <p>价格运行在波动区间的下沿，而不是突破上沿。</p>
+    </div>
+    <div class="card" style="background:var(--grad-soft);border-color:rgba(255,159,28,.28)">
+      <div class="t"><span class="ic">②</span>恐慌之后</div>
+      <p>一轮急跌已经发生，情绪释放完毕。</p>
+    </div>
+    <div class="card" style="background:var(--grad-soft);border-color:rgba(255,159,28,.28)">
+      <div class="t"><span class="ic">③</span>无人问津</div>
+      <p>没人讨论它，甚至大家都在骂它。</p>
+    </div>
+  </div>
+
+  <div class="oq">
+    <span class="who">难点不在识别，在行动</span>
+    识别买点其实不难，难的是<b>在人人骂它的时候真的下单</b>。人性会让你怀疑：是不是有什么我不知道的坏消息？是不是这个行业完了？——这正是第 14 章要讲的问题。
+  </div>
+
+  <h4>关于止损</h4>
+  <p>因为是 ETF（无个股黑天鹅）且仓位只有 10%，简放给出的建议是：<b>可以设置止损，但设置就宽一点；也可以干脆不设。</b></p>
+  <p>理由是：买的位置足够低 + 仓位足够小，<span class="hl">即便全亏了对总体也影响不大</span>。这是用仓位管理替代止损纪律的思路。</p>
+</section>
+
+<section class="ch" id="c12">
+  <h3><span class="no">12</span>买多少：10% 起步的信心工程</h3>
+  <div class="lead">这一条是全篇最反直觉、也最重要的一条。</div>
+
+  <div class="oq" style="font-size:16px">
+    <b>在你没有成功的经验之前，就只买 10%。</b>
+  </div>
+
+  <h4>为什么是 10%</h4>
+  <div class="tw">
+    <table>
+      <thead><tr><th>作用</th><th>机制</th></tr></thead>
+      <tbody>
+        <tr><td class="k">损失无关紧要</td><td>10% 的钱即便大跌，对你也无关紧要，不影响生活</td></tr>
+        <tr><td class="k">形成好的心态</td><td>因为不在乎，所以能拿得住 → 拿得住才能等到上涨</td></tr>
+        <tr><td class="k">建立正反馈</td><td>成功一次后，才有资格提升到 20%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flow">
+    <div class="stp" data-n="1"><h5>第一笔：10% 仓位</h5><p>唯一目标不是赚钱，是<b>完整地走完一次买→等→卖的流程</b>。</p></div>
+    <div class="stp" data-n="2"><h5>成功后：提升到 20%</h5><p>有了一次成功经验，心态和体系都被验证过。</p></div>
+    <div class="stp" data-n="3"><h5>以此类推：逐步加码</h5><p>「信心就是这样建立起来的，交易体系也是这样在胜利中强化的。」</p></div>
+  </div>
+
+  <div class="warn">
+    <div class="t">⚠ 不要跳步</div>
+    <p>很多人一看方法简单，直接上 50% 甚至满仓。结果是：同样的买点，因为仓位太重，在浮亏期间被恐惧击穿，<b>卖在最低点</b>。方法没错，是仓位杀死了执行。</p>
+  </div>
+
+  <div class="ok">
+    <div class="t">✓ 如果你过去多年一直不盈利</div>
+    <p>简放的建议很直接：<b>拿出 10% 的资金，按这个方法试试看。</b>把它当作一次低成本的实验，而不是翻身一战。</p>
+  </div>
+</section>
+
+<section class="ch" id="c13">
+  <h3><span class="no">13</span>何时卖：加速与高潮时分批落袋</h3>
+  <div class="lead">买入后大部分时间你是"无事可做"的，卖点才是真正需要集中注意力的时刻。</div>
+
+  <div class="flow">
+    <div class="stp" data-n="1"><h5>买入后：忘记它的存在</h5><p>只要它不涨，就<b>该干嘛干嘛，好好上班</b>。不盯盘，不比较。</p></div>
+    <div class="stp" data-n="2"><h5>发现终于涨了：开始跟踪</h5><p>因为你选的是高景气方向，长期上涨概率很大。此时<b>打起精神，做好跟踪，等待卖点</b>。</p></div>
+    <div class="stp" data-n="3"><h5>出现加速和高潮迹象 + 大家都在讨论：卖出</h5><p>这是核心卖点信号。<b>情绪指标（人人都在讨论）是这个方法的关键触发器。</b></p></div>
+    <div class="stp" data-n="4"><h5>把握不准：分两批卖</h5><p><b>大涨之后先卖一半，等趋势终结再卖一半。</b></p></div>
+    <div class="stp" data-n="5"><h5>落袋后：这一笔结束</h5><p>等待下一次类似机会，或寻找下一个交易目标。<b>不要在原地恋战。</b></p></div>
+  </div>
+
+  <div class="warn">
+    <div class="t">⚠ 卖点信号：注意这个反直觉的地方</div>
+    <p>卖出信号是「<b>大家都在讨论的时候</b>」。这与买入信号「无人问津」构成完美对称——<span class="hl">买在无人问津处，卖在人声鼎沸时</span>。这也是 E大"在市场最疯狂的时候坚定退出"的同一原则。</p>
+  </div>
+</section>
+
+<section class="ch" id="c14">
+  <h3><span class="no">14</span>千人一人的真相</h3>
+  <div class="lead">方法很简单，但简放给出了一个残酷的概率估计。</div>
+
+  <div class="oq" style="font-size:16px;background:rgba(229,72,77,.1);border-left-color:var(--r1)">
+    "方法看似很简单，但是呢，我同时也告诉你，<b>1000 个人里面，能有 1 个做到的就不错了</b>，不要高估自己。"
+  </div>
+
+  <h4>拦路的六个具体人性陷阱</h4>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:34%">陷阱</th><th>具体表现</th></tr></thead>
+      <tbody>
+        <tr><td class="k">① 不敢逆势</td><td>很难在一个板块冷的时候去买入</td></tr>
+        <tr><td class="k">② 受不了诱惑</td><td>很难不受别的大涨板块的诱惑，坚守自己的选择</td></tr>
+        <tr><td class="k">③ 反复怀疑</td><td>怀疑逻辑，怀疑自己</td></tr>
+        <tr><td class="k">④ 在怀疑中乱动</td><td>更难的是在怀疑中<b>保持不动</b></td></tr>
+        <tr><td class="k">⑤ 怕错过"当下"</td><td>总是怕错过当下最强的方向</td></tr>
+        <tr><td class="k">⑥ 攀比与趋利避害</td><td>反复比较，最终<b>越"努力"，亏得越多</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>根因：缺乏长期主义思维</h4>
+  <div class="ok">
+    <div class="t">🌳 种植树木的比喻</div>
+    <p>大多数人追求的是<b>"立竿见影"</b>的效果，一旦短期内看不到回报，便会轻易放弃。就像种植树木，他们渴望<b>今天播种、明天开花结果</b>，却忽略了树木扎根土壤、汲取养分的漫长过程。</p>
+  </div>
+
+  <p>把这一章和 E大的第 4 章（"不能坚持"是最大风险）放在一起看，会发现：<span class="hl">两套完全不同的体系，指向了同一个失败原因。</span>这不是巧合——它说明 ETF 投资的胜负手，从来不在技术层面。</p>
+</section>
+
+<!-- ============ 第四篇 ============ -->
+<div class="part" id="p4">
+  <div class="pn">PART FOUR</div>
+  <h2>对照与融合</h2>
+  <p>两套体系放在一起看，差异一目了然；更重要的是，看清它们各自解决什么问题，从而组合使用。</p>
+</div>
+
+<section class="ch" id="c15">
+  <h3><span class="no">15</span>正面对照表</h3>
+  <div class="lead">九个维度的完整对照。</div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:16%">维度</th><th style="width:42%">🌱 播种型 · 长赢计划</th><th style="width:42%">🎯 狩猎型 · 景气波段法</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="k">解决的问题</td>
+          <td>把一大笔钱系统、安全地投进市场</td>
+          <td>用一个行业 ETF 打一场有始有终的仗</td>
+        </tr>
+        <tr>
+          <td class="k">标的</td>
+          <td><span class="tag a">多品种分散</span>宽基 + 行业 + 海外 + 商品，跨市场配置</td>
+          <td><span class="tag b">单方向集中</span>一个高景气行业 ETF，长期跟踪</td>
+        </tr>
+        <tr>
+          <td class="k">选品依据</td>
+          <td><b>估值</b>：便宜才买，贵了不买甚至卖</td>
+          <td><b>景气度</b>：行业基本面处在向上周期</td>
+        </tr>
+        <tr>
+          <td class="k">买入时机</td>
+          <td>熊市分批播种，越跌越买<br><span style="font-size:12px;color:var(--ink-3)">关键是"相对便宜"</span></td>
+          <td>波谷区 / 恐慌后 / 无人问津<br><span style="font-size:12px;color:var(--ink-3)">关键是"情绪冰点"</span></td>
+        </tr>
+        <tr>
+          <td class="k">仓位管理</td>
+          <td><b>150 份分层</b>：存量资金 ÷150，机会来时一次买 4~8 份</td>
+          <td><b>10% 起步</b>：成功后提升 20%，逐级加码</td>
+        </tr>
+        <tr>
+          <td class="k">持有周期</td>
+          <td>以年计，等待牛市兑现（可能 3~5 年）</td>
+          <td>不确定，直到出现加速高潮信号</td>
+        </tr>
+        <tr>
+          <td class="k">卖出逻辑</td>
+          <td>市场极端疯狂、估值极贵时；<b>一年不超过 12 次操作</b></td>
+          <td>加速 + 高潮 + 人人讨论；<b>先卖一半，趋势终结再卖一半</b></td>
+        </tr>
+        <tr>
+          <td class="k">止损观</td>
+          <td>不设止损，浮亏反而兴奋，用总仓位算账</td>
+          <td>可设宽止损，也可不设；靠 10% 小仓位兜底</td>
+        </tr>
+        <tr>
+          <td class="k">最大敌人</td>
+          <td>不能坚持（缺耐心 / 突然用钱）</td>
+          <td>人性（不敢逆势 / 受诱惑 / 反复怀疑）</td>
+        </tr>
+        <tr>
+          <td class="k">共通点</td>
+          <td colspan="2" style="color:var(--o3)"><b>① 都在无人问津时买、人声鼎沸时卖　② 都强调波动不是风险　③ 都认为失败源于人性而非方法　④ 都要求长期不用的钱</b></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="ch" id="c16">
+  <h3><span class="no">16</span>你该选哪一套：五个自测问题</h3>
+  <div class="lead">诚实地回答下面五个问题，答案会自己浮现。</div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:38%">问题</th><th style="width:31%">→ 倾向播种型</th><th style="width:31%">→ 倾向狩猎型</th></tr></thead>
+      <tbody>
+        <tr><td class="k">你有多少可投资金？</td><td>有一笔较大的存量积蓄</td><td>资金量小，或每月增量有限</td></tr>
+        <tr><td class="k">你能接受多久不赚钱？</td><td>3~5 年</td><td>希望几个月到一两年见结果</td></tr>
+        <tr><td class="k">你每周能花多少时间？</td><td>每月操作一次即可，几乎不花时间</td><td>愿意跟踪一个行业的基本面</td></tr>
+        <tr><td class="k">你的风险偏好？</td><td>中性偏保守，<b>不希望本金大幅回撤</b></td><td>能接受 10% 仓位归零的心理压力</td></tr>
+        <tr><td class="k">你想要什么样的收益曲线？</td><td>平稳向上，回撤极小（历史 0.74%）</td><td>阶梯式，一笔一笔落袋</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">
+    <div class="t">⚠ E大给出的"不合适"画像（请对号入座）</div>
+    <p><b>特别激进、希望总是保持高仓位享受波动快感的朋友，这个计划不是你的菜。</b><br>
+    「你是个好人，但对不起，我们不合适。」——不合适就要分手，否则大家都痛苦。</p>
+  </div>
+
+  <div class="ok">
+    <div class="t">✓ 这套体系最适合谁</div>
+    <p><b>中性、比较保守的，不希望本金大幅回撤，希望在资本市场取得正常合理收益的朋友。</b>——这是 E大给出的原话，也是绝大多数普通人的画像。</p>
+  </div>
+</section>
+
+<section class="ch" id="c17">
+  <h3><span class="no">17</span>核心 + 卫星：融合方案</h3>
+  <div class="lead">两套体系不是二选一，而是分层使用。</div>
+
+  <div class="axis">
+    <div class="hd"><div>🌱 核心仓 · 播种型</div><div>🎯 卫星仓 · 狩猎型</div></div>
+    <div class="rw"><div class="lb" style="grid-column:1/-1">定 位</div></div>
+    <div class="rw">
+      <div>决定你长期能不能赚到钱<br><span style="font-size:12px;color:var(--ink-3)">资产配置的压舱石</span></div>
+      <div>决定你有没有正反馈坚持下去<br><span style="font-size:12px;color:var(--ink-3)">体系的心理燃料</span></div>
+    </div>
+    <div class="rw"><div class="lb" style="grid-column:1/-1">建 议 比 例</div></div>
+    <div class="rw">
+      <div style="font-size:22px;font-weight:800;color:var(--o3)">70% ~ 80%</div>
+      <div style="font-size:22px;font-weight:800;color:var(--b1)">20% ~ 30%</div>
+    </div>
+    <div class="rw"><div class="lb" style="grid-column:1/-1">操 作 方 式</div></div>
+    <div class="rw">
+      <div>按 150 份分层，每月一次，跟计划走</div>
+      <div>选 1~2 个高景气方向，10% 起步，按波谷买卖</div>
+    </div>
+    <div class="rw"><div class="lb" style="grid-column:1/-1">两 者 的 互 补 关 系</div></div>
+    <div class="rw">
+      <div>核心仓长期横盘时，人最容易动摇 → <b>卫星仓的落袋提供正反馈</b>，帮你熬过核心仓的等待期</div>
+      <div>卫星仓容易因为手痒而过频交易 → <b>核心仓的纪律锚定你的操作频率</b>，避免全仓赌博</div>
+    </div>
+  </div>
+
+  <h4>落地三步</h4>
+  <div class="flow">
+    <div class="stp" data-n="1"><h5>先建核心仓的"份"体系</h5><p>用第 6 章的两个公式算出每份金额，把 70~80% 的资金切成 150 份待命。<b>这一步没做完，不要开始第二步。</b></p></div>
+    <div class="stp" data-n="2"><h5>用不超过 10% 的资金开一个卫星仓</h5><p>选一个你真的理解的高景气方向，在波谷/无人问津时买入 10%，完整走一遍买→等→卖。</p></div>
+    <div class="stp" data-n="3"><h5>卫星仓成功后，再决定是否提升</h5><p>成功的经验 → 提升到 20%；失败的教训 → 回到 10% 重来。<b>核心仓的比例不轻易变动。</b></p></div>
+  </div>
+
+  <div class="ok">
+    <div class="t">✓ 一句话总结</div>
+    <p>核心仓保证你<b>不会输</b>，卫星仓给你<b>赢的感觉</b>。前者靠工程，后者靠纪律，两者缺一，长期都难坚持。</p>
+  </div>
+</section>
+
+<!-- ============ 第五篇 ============ -->
+<div class="part" id="p5">
+  <div class="pn">PART FIVE</div>
+  <h2>执行手册</h2>
+  <p>把前面的原则变成可以照做的动作。这一篇是全书最该打印出来贴在桌前的部分。</p>
+</div>
+
+<section class="ch" id="c18">
+  <h3><span class="no">18</span>资金规划与仓位表</h3>
+  <div class="lead">先算清楚，再开始。填完这张表，你才知道自己的"一份"是多少。</div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:26%">项目</th><th style="width:30%">计算公式</th><th>你的数字</th></tr></thead>
+      <tbody>
+        <tr><td class="k">每月可持续投入</td><td>5~10 年内不会中断的金额</td><td>______ 元</td></tr>
+        <tr><td class="k">每份金额（增量法）</td><td>每月投入 ÷ 2</td><td>______ 元</td></tr>
+        <tr><td class="k">可投资总金额（存量）</td><td>长期不用的钱，<b>不含应急金</b></td><td>______ 元</td></tr>
+        <tr><td class="k">每份金额（存量法）</td><td>可投资总额 ÷ 150</td><td>______ 元</td></tr>
+        <tr><td class="k">核心仓资金</td><td>总额 × 70~80%</td><td>______ 元</td></tr>
+        <tr><td class="k">卫星仓首笔</td><td>总额 × 10%</td><td>______ 元</td></tr>
+        <tr><td class="k">应急准备金</td><td>生活开支 × 6~12 个月<br><span style="font-size:12px;color:var(--ink-3)">不进投资账户</span></td><td>______ 元</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">
+    <div class="t">⚠ 关于应急金</div>
+    <p>第 4 章讲过，ETF 计划第二大放弃原因是<b>"突然要用钱，在熊市底部交出筹码"</b>。应急金不是保守，它是<b>保证你能坚持到最后的保险费</b>。这笔钱请单独存放，不要算进 150 份里。</p>
+  </div>
+
+  <h4>不同仓位的心理承受对照</h4>
+  <div class="tw">
+    <table>
+      <thead><tr><th>单笔仓位</th><th>占总资金</th><th>标的跌 50% 时</th><th>心态状态</th></tr></thead>
+      <tbody>
+        <tr><td class="k">10%</td><td>10%</td><td>总资金 -5%</td><td><span class="tag g">完全可控，能拿住</span></td></tr>
+        <tr><td class="k">20%</td><td>20%</td><td>总资金 -10%</td><td><span class="tag a">有压力，但可承受</span></td></tr>
+        <tr><td class="k">50%</td><td>50%</td><td>总资金 -25%</td><td><span class="tag p">大概率拿不住</span></td></tr>
+        <tr><td class="k">100%</td><td>100%</td><td>总资金 -50%</td><td><span class="tag r">几乎必然割在底部</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:12px">这张表解释了为什么简放强调<b>10% 起步</b>——不是因为它收益低，而是因为<span class="hl">只有在这个仓位下，你才可能做出理性的决策</span>。</p>
+</section>
+
+<section class="ch" id="c19">
+  <h3><span class="no">19</span>操作纪律清单</h3>
+  <div class="lead">做之前对照一遍，做完再对照一遍。</div>
+
+  <h4>买入前必查</h4>
+  <ul class="ck">
+    <li>这笔钱<b>5~10 年内不会用到</b>吗？</li>
+    <li>应急金已经<b>单独留出</b>了吗？</li>
+    <li>当前的买入是<b>因为便宜/无人问津</b>，还是因为"最近涨得好"？</li>
+    <li>我能不能说清楚<b>它为什么值这个价</b>？</li>
+    <li>如果买入后<b>又跌 30%</b>，我还敢按计划继续买吗？</li>
+    <li>这一笔占<b>总资金</b>的比例是多少？超过 20% 了吗？</li>
+  </ul>
+
+  <h4>持有期必守</h4>
+  <ul class="ck">
+    <li>操作频率：<b>每月最多 1 次，一年不超过 12 次。</b></li>
+    <li>算账方式：看盈亏在<b>总资金</b>中的比例，不看单品种浮亏率。</li>
+    <li>浮亏时：<b>至少不卖出</b>；能说服自己就加码，不能就保持不动。</li>
+    <li>不涨时：<b>忘记它的存在，好好上班。</b>它爆发时一周可给三年利润。</li>
+    <li>不拿自己的持仓和<b>当下最强的板块</b>做比较。</li>
+  </ul>
+
+  <h4>卖出前必查</h4>
+  <ul class="ck">
+    <li>我卖是因为<b>它贵了/人人都在讨论</b>，还是因为"赚了几个点想落袋"？</li>
+    <li>是不是在<b>截断利润</b>？（赚 3~5 个点就跑是典型错误）</li>
+    <li>把握不准时，是否考虑<b>先卖一半、趋势终结再卖一半</b>？</li>
+    <li>卖出后这笔资金有<b>明确的下一步安排</b>吗？（等下一次机会 / 回归核心仓）</li>
+  </ul>
+</section>
+
+<section class="ch" id="c20">
+  <h3><span class="no">20</span>反面清单：这十件事不要做</h3>
+  <div class="lead">避免错误比追求正确更重要。</div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:8%">#</th><th style="width:34%">错误行为</th><th>后果与正确做法</th></tr></thead>
+      <tbody>
+        <tr><td class="k">01</td><td>用短期要用的钱投资</td><td>熊市底部被迫卖出。→ <b>先留 6~12 个月应急金</b></td></tr>
+        <tr><td class="k">02</td><td>赚 3~5 个点就卖</td><td>截断利润。→ <b>有利润不要急，让利润奔跑</b></td></tr>
+        <tr><td class="k">03</td><td>亏 30~50% 却死等</td><td>放任亏损（若是烂标的）。→ <b>检查逻辑是否还成立</b></td></tr>
+        <tr><td class="k">04</td><td>按单品种浮亏率恐慌</td><td>误判风险。→ <b>按总资金 150 份算账</b></td></tr>
+        <tr><td class="k">05</td><td>因为"涨得最强"才买</td><td>买在人声鼎沸处。→ <b>买在无人问津处</b></td></tr>
+        <tr><td class="k">06</td><td>一上来就重仓</td><td>浮亏期被恐惧击穿。→ <b>10% 起步</b></td></tr>
+        <tr><td class="k">07</td><td>天天盯盘、频繁操作</td><td>情绪化交易。→ <b>一年不超过 12 次</b></td></tr>
+        <tr><td class="k">08</td><td>拿自己的持仓和最强板块比</td><td>攀比导致乱动。→ <b>只和自己的计划比</b></td></tr>
+        <tr><td class="k">09</td><td>中途高价补仓追进度</td><td>成本过高。→ <b>只在低于成本价时补</b></td></tr>
+        <tr><td class="k">10</td><td>追求立竿见影</td><td>短期看不到回报就放弃。→ <b>接受"扎根期"</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 第六篇 ============ -->
+<div class="part" id="p6">
+  <div class="pn">PART SIX</div>
+  <h2>心法</h2>
+  <p>两套体系走到最后，都收敛到同一件事上。这一篇是全书的落点。</p>
+</div>
+
+<section class="ch" id="c21">
+  <h3><span class="no">21</span>长期主义 vs 立竿见影</h3>
+  <div class="lead">为什么方法简单，做到的人却千里挑一。</div>
+
+  <p>把两位作者的话放在一起，会得到一段完整的因果链：</p>
+
+  <div class="flow">
+    <div class="stp" data-n="1"><h5>大多数人的默认模式</h5><p>追求<b>立竿见影</b>，一旦短期内看不到回报，便轻易放弃。</p></div>
+    <div class="stp" data-n="2"><h5>于是被短期得失裹挟</h5><p>渴望今天播种、明天开花结果，忽略扎根土壤的漫长过程。</p></div>
+    <div class="stp" data-n="3"><h5>于是开始"努力"</h5><p>反复怀疑、反复攀比、怕错过当下最强、趋利避害。</p></div>
+    <div class="stp" data-n="4"><h5>最终结果</h5><p style="color:var(--r1);font-weight:650">越"努力"，亏得越多。</p></div>
+  </div>
+
+  <div class="oq" style="background:rgba(61,220,151,.08);border-left-color:var(--g1)">
+    <span class="who" style="color:var(--g1)">正确的循环</span>
+    <b>慢慢买入便宜的指数基金 → 慢慢等待开花结果 → 过程中即使有暴风骤雨也微笑面对。</b><br>
+    <span style="font-size:13.5px;color:var(--ink-3)">「如果你能够接受这样的投资世界观，我很欢迎你参考我的计划。如果三观不合，还是不要勉强参考。」——E大</span>
+  </div>
+
+  <h4>一个判断标准</h4>
+  <p>如果你发现自己在投资中<b>需要不断做新的决策</b>才能安心，那说明你的体系有问题。好的体系应该是：<span class="hl">决策集中在少数几个时刻，其余时间无事可做。</span></p>
+  <ul class="clean">
+    <li>播种型：每月最多 1 次决策，其余时间等。</li>
+    <li>狩猎型：买一次、卖两次，中间全部是"忘记它的存在"。</li>
+  </ul>
+</section>
+
+<section class="ch" id="c22">
+  <h3><span class="no">22</span>你的投资宪法</h3>
+  <div class="lead">把全书压缩成八条，写下来，在每次想操作时读一遍。</div>
+
+  <div class="grid g2">
+    <div class="card" style="background:var(--grad-soft);border-color:rgba(255,159,28,.25)">
+      <div class="t"><span class="ic">01</span>只用长期不用的钱</div>
+      <p>5~10 年不动用。先留 6~12 个月应急金，它不在投资账户里。</p>
+    </div>
+    <div class="card" style="background:var(--grad-soft);border-color:rgba(255,159,28,.25)">
+      <div class="t"><span class="ic">02</span>波动不是风险</div>
+      <p>真正的风险是买在波峰、卖在波谷。追求"一定风险下的最高收益"。</p>
+    </div>
+    <div class="card" style="background:var(--grad-soft);border-color:rgba(255,159,28,.25)">
+      <div class="t"><span class="ic">03</span>先分份，再买</div>
+      <p>存量 ÷150 或月投 ÷2。没算清"一份是多少"，就不开始。</p>
+    </div>
+    <div class="card" style="background:var(--grad-soft);border-color:rgba(255,159,28,.25)">
+      <div class="t"><span class="ic">04</span>买在无人问津处</div>
+      <p>波谷区 / 恐慌后 / 大家都在骂它。不要因为"涨得最强"而买。</p>
+    </div>
+    <div class="card" style="background:var(--grad-soft);border-color:rgba(255,159,28,.25)">
+      <div class="t"><span class="ic">05</span>仓位决定心态</div>
+      <p>10% 起步，成功后 20%。仓位重到让你睡不着的那一刻，就已经错了。</p>
+    </div>
+    <div class="card" style="background:var(--grad-soft);border-color:rgba(255,159,28,.25)">
+      <div class="t"><span class="ic">06</span>按总资金算账</div>
+      <p>永远看盈亏占总资金的百分比，不看单个品种的浮亏率。</p>
+    </div>
+    <div class="card" style="background:var(--grad-soft);border-color:rgba(255,159,28,.25)">
+      <div class="t"><span class="ic">07</span>卖在人声鼎沸时</div>
+      <p>加速 + 高潮 + 人人讨论 = 卖。把握不准就先卖一半。一年操作不超过 12 次。</p>
+    </div>
+    <div class="card" style="background:var(--grad-soft);border-color:rgba(255,159,28,.25)">
+      <div class="t"><span class="ic">08</span>戒急用忍</div>
+      <p>慢慢播种，慢慢收获。今天播种、明天结果的期待，是亏损的起点。</p>
+    </div>
+  </div>
+
+  <div class="end">
+    <h3>最后一页</h3>
+    <p>这本书里所有的技术——150 份、10% 仓位、波谷买入、高潮卖出——加起来不超过十页纸就能讲完。它不难。</p>
+    <p style="margin-top:12px">难的是，在连续三年浮亏、身边所有人都在别的板块赚钱、你的持仓被反复嘲笑的时候，<b>依然按计划执行下一个动作</b>。</p>
+    <div class="qm">
+      在熊市中，如果所有人都一定要死，<br>我们也要最后一个倒下。
+    </div>
+    <p style="margin-bottom:0">两位作者用完全不同的路径，给出了同一个答案：<b>ETF 投资的胜负手，从来不在选品，也不在择时，而在你能不能把一件简单的事，重复做到底。</b></p>
+  </div>
+
+  <!-- ============ 附录 ============ -->
+  <h3 id="ap" style="margin-top:70px;font-size:25px;font-weight:750;display:flex;align-items:baseline;gap:14px">
+    <span class="no">A1</span>附录：资料来源与观点索引
+  </h3>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:22%">来源</th><th style="width:30%">文章</th><th>本书引用位置</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="k">有知有行<br>materials/813</td>
+          <td>E大《写给新朋友：ETF 计划的投资世界观》<br><span style="font-size:12px;color:var(--ink-3)">2021-05-26 整理 / 原文 2017 年</span></td>
+          <td>第 1、2、5、7、8、21 章<br><span style="font-size:12px;color:var(--ink-3)">风险定义、指数安全性、相对底部、熊市心态</span></td>
+        </tr>
+        <tr>
+          <td class="k">有知有行<br>materials/814</td>
+          <td>E大《详解 ETF 计划 Q&amp;A》<br><span style="font-size:12px;color:var(--ink-3)">2010/2015/2017 三次答疑汇总</span></td>
+          <td>第 3、4、6、7、8、9、16 章<br><span style="font-size:12px;color:var(--ink-3)">150 份法则、收益预期、不能坚持、半路上车</span></td>
+        </tr>
+        <tr>
+          <td class="k">微信公众号<br>简放</td>
+          <td>《ETF 怎么买？买什么？请收藏》<br><span style="font-size:12px;color:var(--ink-3)">2026-10-17</span></td>
+          <td>第 10、11、12、13、14、18 章<br><span style="font-size:12px;color:var(--ink-3)">高景气选品、波谷买点、10% 仓位、高潮卖点</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">
+    <div class="t">⚠ 免责声明</div>
+    <p>本书为对上述三篇文章的<b>整理、重构与解读</b>，不代表原作者观点，不构成任何投资建议。<br>
+    E大在原文中明确表示：「您赚了不用分我钱，您赔了也不要来找我。」请为自己的血汗钱负责。</p>
+  </div>
+
+  <footer>
+    <b>ETF 投资指南 · 从认知到执行</b>　|　7 篇 · 22 章 · 2026 版<br>
+    内容整合自：有知有行 materials/813、materials/814，及简放微信公众号 2026-10-17 文章。<br>
+    所有历史收益数据均来自原文，历史业绩不代表未来表现。市场有风险，决策请独立判断。
+  </footer>
+</section>
+
+</main>
+
+<script>
+// 进度条
+const bar=document.getElementById('bar');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  bar.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+});
+// 目录高亮
+const links=[...document.querySelectorAll('#nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const i=secs.indexOf(e.target);
+      links.forEach(l=>l.classList.remove('on'));
+      if(links[i])links[i].classList.add('on');
+    }
+  });
+},{rootMargin:'-12% 0px -80% 0px',threshold:0});
+secs.forEach(s=>io.observe(s));
+// 移动端菜单
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+menu.addEventListener('click',()=>nav.classList.toggle('open'));
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+</script>
+</body>
+</html>
